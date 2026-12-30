@@ -70,12 +70,23 @@ const INITIAL_EXPENSES = [
     id: "exp-5",
     day_number: 2,
     category: "Hotel",
-    item: "The Riv @ Riveria City by Guestonic (1–4 Jan, 3 malam)",
+    item: "Meridin Sovo Apartments by STAY (1–2 Jan, 1 malam)",
+    frequency: 1,
+    unit: "malam",
+    unit_price: 0,
+    currency: "IDR",
+    notes: "Meridin Sovo Couple Room 4 W Co-Living By STAY • Telp: +60177930388"
+  },
+  {
+    id: "exp-7",
+    day_number: 3,
+    category: "Hotel",
+    item: "The Riv @ Riveria City by Guestonic (2–4 Jan, 2 malam)",
     frequency: 1,
     unit: "paket",
     unit_price: 0,
     currency: "IDR",
-    notes: "Cek lagi & isi total harga booking terbaru (hotel diperbarui dari draf lama)"
+    notes: "Check-in 2 Jan, Check-out 4 Jan (2 malam) — isi total harga booking"
   },
   {
     id: "exp-6",

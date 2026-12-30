@@ -26,15 +26,28 @@ window.TRIP_DATA = {
       photoQuery: "Grand Medini Iskandar Puteri Johor"
     },
     {
+      id: "hotel-meridin-sovo",
+      name: "Meridin Sovo Apartments by STAY (Meridin Sovo Couple Room 4 W Co-Living By STAY)",
+      dates: "1 – 2 Januari 2027 (Check-in 1 Jan, Check-out 2 Jan)",
+      nights: "1 malam",
+      address: "No. 5, Persiaran Medini Utara 3, Medini, 79250 Iskandar Puteri, Johor, Malaysia",
+      lat: 1.4216,
+      lng: 103.6298,
+      priceNote: "Cek rincian tarif & instruksi check-in di aplikasi pesanan",
+      notes: "Nomor telepon properti: +60177930388. Tipe kamar: Meridin Sovo Couple Room 4 W Co-Living By STAY. Lokasi sangat dekat dengan Legoland Malaysia & kawasan Medini.",
+      mapsQuery: "Meridin Sovo Apartments Medini Iskandar Puteri Johor",
+      photoQuery: "Meridin Sovo Apartments Medini Iskandar Puteri Johor"
+    },
+    {
       id: "hotel-riveria",
       name: "The Riv @ Riveria City by Guestonic",
-      dates: "1 – 4 Januari 2027 (Check-in 1 Jan, Check-out 4 Jan)",
-      nights: "3 malam",
+      dates: "2 – 4 Januari 2027 (Check-in 2 Jan, Check-out 4 Jan)",
+      nights: "2 malam",
       address: "7 Jalan Tun Sambanthan, Brickfields, 50470 Kuala Lumpur, Malaysia",
       lat: 3.12975,
       lng: 101.69013,
       priceNote: "Konfirmasi ulang rincian tarif & deposit ke host/aplikasi (cek lagi)",
-      notes: "Lokasi sangat strategis — bisa jalan kaki (±8–10 menit) ke KL Sentral untuk naik ETS ke Ipoh (Hari 3), KTM Komuter ke Batu Caves & ETS ke JB (Hari 5). Konfirmasi jam check-in dan fasilitas titip koper pada 1 Jan siang & 4 Jan pagi.",
+      notes: "Menginap 2–4 Januari 2027 (2 malam). Lokasi sangat strategis — bisa jalan kaki (±8–10 menit) ke KL Sentral untuk naik ETS ke Ipoh, KTM Komuter ke Batu Caves & ETS ke JB (Hari 5). Konfirmasi jam check-in 2 Jan & titip koper 4 Jan pagi.",
       mapsQuery: "Riveria City 7 Jalan Tun Sambanthan Brickfields Kuala Lumpur",
       photoQuery: "The Riv Riveria City Brickfields Kuala Lumpur"
     }
@@ -405,7 +418,7 @@ window.TRIP_DATA = {
       ],
       notes: [
         "Kalau bus Mayang Sari terlambat karena macet libur Tahun Baru, jadwal Mak Kimbong dan House of Spells yang paling terdampak.",
-        "Hotel KL: The Riv @ Riveria City by Guestonic, 7 Jalan Tun Sambanthan, Brickfields (1–4 Jan). Konfirmasi jam check-in; kalau belum bisa masuk, titip koper dulu.",
+        "Hotel 1–2 Jan: Meridin Sovo Apartments by STAY (+60177930388). Hotel KL 2–4 Jan: The Riv @ Riveria City by Guestonic, 7 Jalan Tun Sambanthan, Brickfields (2 malam).",
         "Event Harry Potter di Pavilion (dekorasi sampai 6 Jan, stamp hunting sampai 3 Jan) & Waterfront Desa ParkCity (sampai 3 Jan, lampu menyala mulai 19.00, gratis)."
       ],
       stops: [
@@ -487,7 +500,7 @@ window.TRIP_DATA = {
           labels: [],
           category: "hotel",
           icon: "🏨",
-          description: "Check-in hotel di Kuala Lumpur untuk menginap 3 malam (1–4 Januari). Jika kamar belum siap masuk, titipkan koper dulu dan langsung berangkat agar tidak ketinggalan jadwal di Merdeka 118.",
+          description: "Persinggahan / titip koper menuju hotel KL (menginap di The Riv @ Riveria City tanggal 2–4 Januari, 2 malam; tanggal 1–2 Januari di Meridin Sovo Apartments by STAY).",
           notes: "Alamat: 7 Jalan Tun Sambanthan, Brickfields, KL. Sangat dekat dengan KL Sentral (bisa jalan kaki).",
           food: {
             tip: "Tahan makan besar dulu karena 30 menit lagi sudah jadwal makan siang di Mak Kimbong!",
