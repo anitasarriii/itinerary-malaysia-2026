@@ -731,7 +731,7 @@
               ${stop.userNote ? `<div class="td-user-note">Catatan: ${escapeHTML(stop.userNote)}</div>` : ""}
               ${stop.food && stop.food.tip ? `<div class="td-food-note">Makan: ${escapeHTML(stop.food.tip)}</div>` : ""}
             </td>
-            <td class="td-transport" data-no-row-click>${transportCell}</td>
+            <td class="td-transport ${tr && nextStop ? "" : "td-empty-mobile"}" data-no-row-click>${transportCell}</td>
             <td class="td-act-col" data-no-row-click>
               <div class="td-actions-stack">
                 <div class="td-actions-row">
@@ -892,14 +892,14 @@
           .map(
             (w) => `
         <tr>
-          <td class="td-nowrap">
+          <td class="td-nowrap td-badge-cell" data-label="Tingkat">
             <span class="tag ${escapeHTML(w.severity)}">${escapeHTML(sevLabels[w.severity] || w.severity)}</span>
           </td>
-          <td>
+          <td class="td-primary-cell">
             <div class="td-title">${escapeHTML(w.title)}</div>
             ${w.body ? `<div class="td-note">${escapeHTML(w.body)}</div>` : ""}
           </td>
-          <td class="td-nowrap">
+          <td class="td-nowrap td-action-cell">
             <div class="td-actions">
               <button type="button" class="act-btn" data-edit-warning="${w.id}">Edit</button>
               <button type="button" class="act-btn danger" data-del-warning="${w.id}">Hapus</button>
@@ -916,22 +916,22 @@
           .map(
             (h) => `
         <tr>
-          <td>
+          <td class="td-primary-cell">
             <div class="td-title">${escapeHTML(h.name)}</div>
             <div class="td-sub">${escapeHTML(h.dates)}${h.nights ? ` (${escapeHTML(h.nights)})` : ""}</div>
             ${h.priceNote ? `<div class="td-note">${escapeHTML(h.priceNote)}</div>` : ""}
           </td>
-          <td>
+          <td data-label="Alamat & Catatan">
             ${h.address ? `<div class="td-note" style="margin-top:0">${escapeHTML(h.address)}</div>` : ""}
             ${h.notes ? `<div class="td-note" style="color:var(--text-3)">${escapeHTML(h.notes)}</div>` : ""}
           </td>
-          <td>
+          <td data-label="Kode Booking">
             <div class="ref-row">
               <input type="text" class="ref-input" data-hotel-code="${h.id}" value="${escapeHTML(h.bookingCode || "")}" placeholder="Kode booking..." />
               <button type="button" class="btn btn-ghost btn-xs" data-save-hotel="${h.id}">Simpan</button>
             </div>
           </td>
-          <td class="td-nowrap">
+          <td class="td-nowrap td-action-cell">
             <div class="td-actions">
               <a class="act-btn maps" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.mapsQuery || h.name)}" target="_blank" rel="noopener noreferrer">Maps</a>
               <button type="button" class="act-btn" data-edit-hotel="${h.id}">Edit</button>
@@ -949,10 +949,10 @@
           .map(
             (b) => `
         <tr class="${b.done ? "is-visited" : ""}">
-          <td class="td-center">
+          <td class="td-center td-check-cell">
             <input type="checkbox" class="row-check bk-check" data-booking-id="${b.id}" ${b.done ? "checked" : ""} />
           </td>
-          <td>
+          <td class="td-primary-cell">
             <div class="td-title-row">
               <span class="td-title">${escapeHTML(b.title)}</span>
               ${b.priority ? `<span class="tag ${b.priority === "PRIORITAS" ? "priority" : "custom"}">${escapeHTML(b.priority)}</span>` : ""}
@@ -960,17 +960,17 @@
             </div>
             ${b.detail ? `<div class="td-note">${escapeHTML(b.detail)}</div>` : ""}
           </td>
-          <td class="td-nowrap">
+          <td class="td-nowrap" data-label="Jadwal & Estimasi">
             <div style="font-weight:700;font-size:0.84rem">${escapeHTML(b.when)}</div>
             ${b.estimate ? `<div class="td-sub">${escapeHTML(b.estimate)}</div>` : ""}
           </td>
-          <td>
+          <td data-label="Referensi / E-Tiket">
             <div class="ref-row">
               <input type="text" class="ref-input" data-booking-ref="${b.id}" value="${escapeHTML(b.bookingRef || "")}" placeholder="Kode e-tiket..." />
               <button type="button" class="btn btn-ghost btn-xs" data-save-ref="${b.id}">Simpan</button>
             </div>
           </td>
-          <td class="td-nowrap">
+          <td class="td-nowrap td-action-cell">
             <div class="td-actions">
               <button type="button" class="act-btn" data-edit-booking="${b.id}">Edit</button>
               <button type="button" class="act-btn danger" data-del-booking="${b.id}">Hapus</button>
@@ -987,10 +987,10 @@
           .map(
             (bp) => `
         <tr>
-          <td class="td-title">${escapeHTML(bp.name)}</td>
-          <td class="td-nowrap" style="color:var(--text-2)">${escapeHTML(bp.area)}</td>
-          <td style="color:var(--text-2)">${escapeHTML(bp.note || "—")}</td>
-          <td class="td-nowrap">
+          <td class="td-title td-primary-cell">${escapeHTML(bp.name)}</td>
+          <td class="td-nowrap" data-label="Area" style="color:var(--text-2)">${escapeHTML(bp.area)}</td>
+          <td data-label="Catatan" style="color:var(--text-2)">${escapeHTML(bp.note || "—")}</td>
+          <td class="td-nowrap td-action-cell">
             <div class="td-actions">
               <a class="act-btn maps" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bp.query || bp.name)}" target="_blank" rel="noopener noreferrer">Maps</a>
               <button type="button" class="act-btn" data-edit-backup="${bp.id}">Edit</button>
@@ -1033,7 +1033,7 @@
         </div>
         <div class="table-card">
           <div class="table-wrap">
-            <table class="clean-table">
+            <table class="clean-table mobile-stack-table">
               <thead>
                 <tr><th>Tingkat</th><th>Peringatan & Keterangan</th><th>Aksi</th></tr>
               </thead>
@@ -1050,7 +1050,7 @@
         </div>
         <div class="table-card">
           <div class="table-wrap">
-            <table class="clean-table">
+            <table class="clean-table mobile-stack-table">
               <thead>
                 <tr><th>Hotel & Tanggal</th><th>Alamat & Catatan</th><th>Kode Booking</th><th>Aksi</th></tr>
               </thead>
@@ -1067,7 +1067,7 @@
         </div>
         <div class="table-card">
           <div class="table-wrap">
-            <table class="clean-table">
+            <table class="clean-table mobile-stack-table mobile-check-table">
               <thead>
                 <tr><th class="td-center">✓</th><th>Tiket & Detail</th><th>Jadwal & Estimasi</th><th>Referensi</th><th>Aksi</th></tr>
               </thead>
@@ -1084,7 +1084,7 @@
         </div>
         <div class="table-card">
           <div class="table-wrap">
-            <table class="clean-table">
+            <table class="clean-table mobile-stack-table">
               <thead>
                 <tr><th>Nama Tempat</th><th>Area</th><th>Catatan</th><th>Aksi</th></tr>
               </thead>
@@ -1272,19 +1272,19 @@
             const unitTxt = e.currency === "MYR" ? formatMYR(e.unitPrice) : formatIDR(e.unitPrice);
             return `
               <tr>
-                <td class="td-nowrap"><strong>H${e.dayNumber}</strong></td>
-                <td class="td-nowrap"><span class="tag custom">${escapeHTML(e.category)}</span></td>
-                <td>
+                <td class="td-nowrap td-exp-day" data-label="Hari"><strong>H${e.dayNumber}</strong></td>
+                <td class="td-nowrap td-exp-cat" data-label="Kategori"><span class="tag custom">${escapeHTML(e.category)}</span></td>
+                <td class="td-primary-cell">
                   <div class="td-title">${escapeHTML(e.item)}</div>
                   ${e.notes ? `<div class="td-sub">${escapeHTML(e.notes)}</div>` : ""}
                 </td>
-                <td class="td-nowrap">${e.frequency} ${escapeHTML(e.unit)}</td>
-                <td class="td-right td-time">${unitTxt}</td>
-                <td class="td-right">
+                <td class="td-nowrap" data-label="Jumlah">${e.frequency} ${escapeHTML(e.unit)}</td>
+                <td class="td-right td-time" data-label="Harga Satuan">${unitTxt}</td>
+                <td class="td-right td-exp-sub" data-label="Subtotal">
                   <div class="exp-amt">${formatIDR(idr)}</div>
                   <div class="exp-sub">≈ ${formatMYR(idr / rate)}</div>
                 </td>
-                <td class="td-nowrap">
+                <td class="td-nowrap td-action-cell">
                   <div class="td-actions">
                     <button type="button" class="act-btn" data-edit-exp="${e.id}">Edit</button>
                     <button type="button" class="act-btn danger" data-del-exp="${e.id}">Hapus</button>
@@ -1334,7 +1334,7 @@
       <div class="block-section">
         <div class="table-card">
           <div class="table-wrap">
-            <table class="clean-table">
+            <table class="clean-table mobile-stack-table mobile-exp-table">
               <thead>
                 <tr>
                   <th>Hari</th>
@@ -1349,7 +1349,7 @@
               <tbody>${expRowsHTML}</tbody>
               ${
                 filtered.length
-                  ? `<tfoot><tr><td colspan="5">TOTAL ${state.expenseDayFilter === "all" ? "SEMUA HARI" : `HARI ${state.expenseDayFilter}`}</td><td class="td-right">${formatIDR(filteredSumIDR)}</td><td></td></tr></tfoot>`
+                  ? `<tfoot><tr class="tfoot-summary-row"><td colspan="5">TOTAL ${state.expenseDayFilter === "all" ? "SEMUA HARI" : `HARI ${state.expenseDayFilter}`}</td><td class="td-right">${formatIDR(filteredSumIDR)}</td><td></td></tr></tfoot>`
                   : ""
               }
             </table>
@@ -1363,7 +1363,7 @@
         </div>
         <div class="table-card">
           <div class="table-wrap">
-            <table class="clean-table">
+            <table class="clean-table recap-matrix-table">
               <thead>
                 <tr><th>Hari</th>${cats.map((c) => `<th class="td-right">${escapeHTML(c)}</th>`).join("")}<th class="td-right">Total</th></tr>
               </thead>

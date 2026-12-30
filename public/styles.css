@@ -2051,6 +2051,386 @@ body {
   text-overflow: ellipsis;
 }
 
+/* ==================== MOBILE RESPONSIVE (< 768px) ==================== */
+@media (max-width: 767px) {
+  .topbar-inner {
+    height: 52px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    width: 30px;
+    height: 30px;
+    font-size: 0.74rem;
+  }
+
+  .brand-title {
+    font-size: 0.98rem;
+  }
+
+  .brand-sub {
+    font-size: 0.72rem;
+  }
+
+  .topbar-right {
+    gap: 6px;
+  }
+
+  .clock-chip {
+    display: none;
+  }
+
+  .theme-btn {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 0.74rem;
+  }
+
+  .day-bar-wrap {
+    padding: 5px 12px 8px;
+  }
+
+  .main-wrap {
+    padding: 12px 12px 24px;
+  }
+
+  .day-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .day-strip h2,
+  .page-head h2 {
+    font-size: 1.32rem;
+  }
+
+  .day-strip-sub,
+  .page-head p {
+    font-size: 0.82rem;
+  }
+
+  .day-strip-actions,
+  .page-head-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .kpi-row {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .kpi-card {
+    padding: 11px 12px;
+  }
+
+  .kpi-val {
+    font-size: 1.15rem;
+    word-break: break-word;
+  }
+
+  .kpi-lbl {
+    font-size: 0.74rem;
+  }
+
+  /* Map panel compact for mobile */
+  .map-head-bar {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+
+  .map-status-wrap {
+    width: 100%;
+  }
+
+  .map-head-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .map-stop-strip {
+    padding: 7px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .map-stop-chip {
+    min-height: 32px;
+    font-size: 0.76rem;
+  }
+
+  .gmap-stage {
+    height: 270px;
+  }
+
+  .map-frame.is-expanded .gmap-stage {
+    height: 62vh;
+    min-height: 380px;
+  }
+
+  .map-bottom-bar {
+    padding: 9px 12px;
+  }
+
+  .map-route-actions .btn {
+    flex: 1 1 100%;
+    min-height: 38px;
+  }
+
+  /* Toolbar & filter chips */
+  .list-toolbar {
+    gap: 8px;
+  }
+
+  .filter-strip {
+    width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .rate-pill {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Schedule Table -> Clean Mobile Cards (No Horizontal Scroll!) */
+  .schedule-table {
+    min-width: 0;
+  }
+
+  .schedule-table colgroup,
+  .schedule-table thead {
+    display: none;
+  }
+
+  .schedule-table tbody {
+    display: block;
+  }
+
+  .schedule-table tbody tr {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    column-gap: 9px;
+    row-gap: 8px;
+    align-items: start;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .schedule-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .schedule-table tbody td {
+    display: block;
+    padding: 0 !important;
+    border: none;
+    width: auto !important;
+    min-width: 0 !important;
+    white-space: normal;
+  }
+
+  .schedule-table .td-time-col {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding-top: 2px !important;
+  }
+
+  .schedule-table .td-dur {
+    margin-top: 0;
+  }
+
+  .schedule-table .td-deadline {
+    width: 100%;
+    margin-top: 2px;
+  }
+
+  .schedule-table .td-main-col {
+    grid-column: 1 / -1;
+  }
+
+  .schedule-table .td-transport {
+    grid-column: 1 / -1;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px !important;
+  }
+
+  .schedule-table .td-transport.td-empty-mobile {
+    display: none;
+  }
+
+  .schedule-table .td-act-col {
+    grid-column: 1 / -1;
+    padding-top: 2px !important;
+  }
+
+  .schedule-table .td-actions-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .schedule-table .td-actions-row {
+    gap: 6px;
+  }
+
+  .act-btn {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+
+  .act-btn.act-sq {
+    width: 34px;
+    padding: 0;
+  }
+
+  /* Summary & Expenses List Tables -> Clean Mobile Stacked Rows */
+  .mobile-stack-table thead {
+    display: none;
+  }
+
+  .mobile-stack-table tbody {
+    display: block;
+  }
+
+  .mobile-stack-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-stack-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-stack-table tbody td {
+    display: block;
+    padding: 0;
+    border: none;
+    text-align: left !important;
+    white-space: normal;
+  }
+
+  .mobile-stack-table tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+    margin-bottom: 2px;
+  }
+
+  .mobile-stack-table .td-check-cell {
+    width: auto;
+    text-align: left;
+  }
+
+  .mobile-stack-table .ref-row {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mobile-stack-table .ref-input {
+    min-height: 36px;
+    font-size: 16px;
+  }
+
+  .mobile-stack-table .td-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 2px;
+  }
+
+  .mobile-stack-table tfoot {
+    display: block;
+  }
+
+  .mobile-stack-table tfoot tr.tfoot-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 12px;
+    background: var(--accent-soft);
+    border-top: 1px solid var(--border);
+  }
+
+  .mobile-stack-table tfoot tr.tfoot-summary-row td {
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .mobile-stack-table tfoot tr.tfoot-summary-row td:last-child {
+    display: none;
+  }
+
+  /* Expenses Recap Matrix: sticky first column on horizontal scroll */
+  .recap-matrix-table th:first-child,
+  .recap-matrix-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+
+  .recap-matrix-table thead th:first-child {
+    background: var(--surface-2);
+  }
+
+  .recap-matrix-table tfoot td:first-child {
+    background: var(--accent-soft);
+  }
+
+  /* Modals & Inputs: Prevent iOS Safari Auto-Zoom */
+  .sheet-card {
+    max-height: 90dvh;
+    padding: 16px 14px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .field input,
+  .field select,
+  .field textarea,
+  .rate-pill input {
+    font-size: 16px;
+  }
+
+  .login-screen {
+    min-height: 100dvh;
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .field-2col {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+}
+
 /* ==================== TABLET & DESKTOP ==================== */
 @media (min-width: 640px) {
   .modal {
