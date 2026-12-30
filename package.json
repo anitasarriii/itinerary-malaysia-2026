@@ -1,0 +1,23 @@
+{
+  "name": "itinerary-malaysia-2026",
+  "version": "2.0.0",
+  "description": "Full-stack website itinerary perjalanan Malaysia (31 Des 2026 – 5 Jan 2027) dengan Leaflet + OSM, REST API Express, dan Database SQLite/PostgreSQL",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/db/seed-cli.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1",
+    "sql.js": "^1.12.0"
+  }
+}

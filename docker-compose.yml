@@ -1,0 +1,36 @@
+services:
+  app:
+    build: .
+    container_name: itinerary-malaysia-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://tripuser:trippass@postgres:5432/itinerary_malaysia
+      PGSSLMODE: disable
+      # Opsional: isi PIN jika ingin mengunci edit
+      # EDIT_PIN: "2026"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: itinerary-malaysia-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tripuser
+      POSTGRES_PASSWORD: trippass
+      POSTGRES_DB: itinerary_malaysia
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tripuser -d itinerary_malaysia"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0284C7" />
+  <title>Trip Malaysia • 31 Des 2026 – 5 Jan 2027</title>
+  <meta name="description" content="Itinerary perjalanan Malaysia 31 Des 2026 – 5 Jan 2027 dengan peta rute interaktif, navigasi Google Maps, dan tracker biaya." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Login Gate Screen -->
+  <section class="login-screen" id="loginScreen" aria-label="Halaman Login">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-badge" aria-hidden="true">MY</span>
+        <div>
+          <h1 class="login-title">Trip Malaysia</h1>
+          <p class="login-sub">Masuk untuk mengakses jadwal, peta rute, dan biaya perjalanan.</p>
+        </div>
+      </div>
+      <form id="loginForm" class="clean-form">
+        <label class="field">
+          <span>Username</span>
+          <input type="text" id="loginUsername" required autocomplete="username" placeholder="Masukkan username" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan password" />
+        </label>
+        <div class="login-error hidden" id="loginError" role="alert"></div>
+        <button type="submit" class="btn btn-primary login-submit" id="loginSubmitBtn">Masuk</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Compact Top Navigation Bar -->
+  <header class="topbar hidden" id="appHeader">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-badge" aria-hidden="true">MY</span>
+        <div class="brand-meta">
+          <span class="brand-title" id="brandTitle">Trip Malaysia</span>
+          <span class="brand-sub" id="headerSub">31 Des – 5 Jan • MYT</span>
+        </div>
+      </div>
+
+      <!-- Desktop Section Nav -->
+      <nav class="desktop-nav" aria-label="Menu Utama">
+        <button type="button" class="nav-pill active" data-section="itinerary">Jadwal & Peta</button>
+        <button type="button" class="nav-pill" data-section="summary">Ringkasan</button>
+        <button type="button" class="nav-pill" data-section="expenses">Biaya</button>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="sync-dot" id="syncDot" title="Menghubungkan ke database..."></span>
+        <div class="clock-chip" id="clockChip" title="Waktu Malaysia (WIB + 1)">
+          <span id="mytClock">--:--</span>
+          <small>MYT</small>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Ganti Mode Gelap / Terang" title="Mode Gelap / Terang">
+          <span id="themeIcon">Gelap</span>
+        </button>
+        <button type="button" class="theme-btn logout-btn" id="btnLogout" title="Keluar dari akun">Keluar</button>
+      </div>
+    </div>
+
+    <!-- Day Selector Bar (Only visible in Itinerary section) -->
+    <div class="day-bar-wrap" id="dayBarWrap">
+      <div class="day-bar" id="dayTabs" role="tablist" aria-label="Pilih Hari"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-wrap hidden" id="appMain">
+    <!-- SECTION 1: ITINERARY (TOP MAP + CLEAN TABLE) -->
+    <section id="itinerarySection" class="section-view">
+      <!-- Day Header Strip -->
+      <div class="day-strip" id="dayStrip"></div>
+
+      <div class="itinerary-stack">
+        <!-- Full-Width Top Google Maps Panel -->
+        <section class="map-panel" aria-label="Peta Rute Google Maps">
+          <div class="map-head-bar">
+            <div class="map-status-wrap">
+              <span class="map-mode-badge" id="mapModeBadge">Google Maps</span>
+              <span class="map-status-text" id="mapStatusText">Memuat Google Maps...</span>
+            </div>
+            <div class="map-head-actions">
+              <div class="seg-control" id="mapFitGroup">
+                <button type="button" class="seg-btn active" id="btnFitAll">Rute Utama</button>
+                <button type="button" class="seg-btn hidden" id="btnFitCity">Area Kota</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-xs" id="btnExpandMap">Luas</button>
+              <button type="button" class="btn btn-soft btn-xs" id="btnOpenGmapsKey">API Key</button>
+            </div>
+          </div>
+
+          <!-- Ordered Route Stop Switcher -->
+          <div class="map-stop-strip" id="mapStopStrip" aria-label="Pilih titik lokasi di peta"></div>
+
+          <div class="map-frame" id="mapFrame">
+            <div id="map" class="gmap-stage"></div>
+          </div>
+
+          <!-- Google Maps Route Bar below map -->
+          <div class="map-bottom-bar">
+            <div class="map-route-actions" id="mapGmapsLinks"></div>
+          </div>
+        </section>
+
+        <!-- Clean Schedule Table Panel -->
+        <section class="schedule-panel" aria-label="Tabel Jadwal">
+          <!-- Collapsible Important Day Notes -->
+          <details class="day-alert-box hidden" id="dayNotesBox"></details>
+
+          <!-- Clean Filter + Add Stop Bar -->
+          <div class="list-toolbar">
+            <div class="filter-strip" id="filterPills" role="group" aria-label="Filter tempat">
+              <button type="button" class="f-chip active" data-filter="all">Semua</button>
+              <button type="button" class="f-chip" data-filter="priority">Prioritas</button>
+              <button type="button" class="f-chip" data-filter="viral">Viral</button>
+              <button type="button" class="f-chip" data-filter="unvisited">Belum Selesai</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnOpenAddStop">+ Tambah Tempat</button>
+          </div>
+
+          <!-- Clean Schedule Table -->
+          <div class="table-card" id="timelineList"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RINGKASAN (HOTEL, TIKET, PERINGATAN, CADANGAN) -->
+    <section id="summarySection" class="section-view hidden"></section>
+
+    <!-- SECTION 3: BIAYA (EXPENSE TRACKER DB) -->
+    <section id="expensesSection" class="section-view hidden"></section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav hidden" id="appBottomNav" aria-label="Navigasi Bawah">
+    <button type="button" class="bnav-btn active" data-section="itinerary">
+      <span class="bnav-label">Jadwal</span>
+    </button>
+    <button type="button" class="bnav-btn" data-section="summary">
+      <span class="bnav-label">Ringkasan</span>
+    </button>
+    <button type="button" class="bnav-btn" data-section="expenses">
+      <span class="bnav-label">Biaya</span>
+    </button>
+  </nav>
+
+  <!-- Trip Info (Settings) Modal -->
+  <div class="modal hidden" id="tripMetaModal" role="dialog" aria-modal="true" aria-label="Edit Info Perjalanan">
+    <div class="modal-backdrop" data-close-modal="tripMetaModal"></div>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3>Edit Info Perjalanan</h3>
+        <button type="button" class="icon-circle sm" data-close-modal="tripMetaModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="tripMetaForm" class="clean-form">
+        <label class="field">
+          <span>Judul Perjalanan *</span>
+          <input type="text" id="metaTripTitle" required placeholder="Trip Malaysia 2026–2027" />
+        </label>
+        <label class="field">
+          <span>Rentang Tanggal</span>
+          <input type="text" id="metaDateRange" placeholder="31 Desember 2026 – 5 Januari 2027" />
+        </label>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="tripMetaModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Day Add/Edit Modal -->
+  <div class="modal hidden" id="dayModal" role="dialog" aria-modal="true" aria-label="Kelola Hari">
+    <div class="modal-backdrop" data-close-modal="dayModal"></div>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3 id="dayModalTitle">Tambah Hari Baru</h3>
+        <button type="button" class="icon-circle sm" data-close-modal="dayModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="dayForm" class="clean-form">
+        <input type="hidden" id="dayEditNumber" />
+        <input type="hidden" id="dayEmoji" value="" />
+        <div class="field-2col">
+          <label class="field">
+            <span>Judul Hari *</span>
+            <input type="text" id="dayTitleInput" required placeholder="mis: Hari 7: Melaka Heritage" />
+          </label>
+          <label class="field">
+            <span>Warna Penanda Hari</span>
+            <input type="color" id="dayColor" value="#0284C7" style="height:40px;padding:4px" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Subjudul / Ringkasan Rute</span>
+          <input type="text" id="daySubtitleInput" placeholder="mis: Jonker Street, A Famosa & River Cruise" />
+        </label>
+        <div class="field-2col">
+          <label class="field">
+            <span>Tanggal ISO (YYYY-MM-DD)</span>
+            <input type="date" id="dayDateISO" />
+          </label>
+          <label class="field">
+            <span>Label Singkat (Tab)</span>
+            <input type="text" id="dayShortDate" placeholder="Rab, 6 Jan" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Tanggal Lengkap</span>
+          <input type="text" id="dayFullDate" placeholder="Rabu, 6 Januari 2027" />
+        </label>
+        <label class="field">
+          <span>Catatan Penting Hari Ini (1 baris = 1 poin)</span>
+          <textarea id="dayNotesInput" rows="4" placeholder="Tulis satu catatan penting per baris..."></textarea>
+        </label>
+        <div class="sheet-actions-between">
+          <button type="button" class="btn btn-danger-ghost btn-sm hidden" id="btnDeleteDayInModal">Hapus Hari</button>
+          <div class="sheet-actions" style="margin-top:0">
+            <button type="button" class="btn btn-ghost" data-close-modal="dayModal">Batal</button>
+            <button type="submit" class="btn btn-primary" id="daySubmitBtn">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Unified Stop Add/Edit Modal -->
+  <div class="modal hidden" id="stopModal" role="dialog" aria-modal="true" aria-label="Kelola Destinasi">
+    <div class="modal-backdrop" data-close-modal="stopModal"></div>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3 id="stopModalTitle">Tambah Tempat Baru</h3>
+        <button type="button" class="icon-circle sm" data-close-modal="stopModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="stopForm" class="clean-form">
+        <input type="hidden" id="stopEditId" />
+        <input type="hidden" id="stopIcon" value="" />
+
+        <div class="field">
+          <span>Cari Tempat di Peta (isi koordinat otomatis)</span>
+          <div class="input-action-row">
+            <input type="text" id="stopGeoQuery" placeholder="Ketik mis: Kampung Baru Kuala Lumpur" />
+            <button type="button" class="btn btn-soft btn-sm" id="btnGeoSearch">Cari</button>
+          </div>
+          <div id="geoResults" class="geo-list hidden"></div>
+        </div>
+
+        <div class="field-2col">
+          <label class="field">
+            <span>Hari *</span>
+            <select id="stopDayNumber"></select>
+          </label>
+          <label class="field">
+            <span>Kategori</span>
+            <select id="stopCategory">
+              <option value="attraction">Wisata / Destinasi</option>
+              <option value="transport">Transportasi / Stasiun</option>
+              <option value="hotel">Hotel / Penginapan</option>
+              <option value="food">Kuliner / Makan</option>
+              <option value="shopping">Belanja / Mall</option>
+              <option value="warning">Peringatan / Tutup</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Nama Kegiatan / Judul *</span>
+          <input type="text" id="stopTitle" required placeholder="mis: Makan malam di Kampung Baru" />
+        </label>
+
+        <div class="field-2col">
+          <label class="field">
+            <span>Nama Tempat (di Peta)</span>
+            <input type="text" id="stopPlaceName" placeholder="mis: Kampung Baru" />
+          </label>
+          <label class="field">
+            <span>Area / Kota</span>
+            <input type="text" id="stopArea" placeholder="Kuala Lumpur" />
+          </label>
+        </div>
+
+        <div class="field-2col">
+          <label class="field">
+            <span>Jam (MYT) *</span>
+            <input type="text" id="stopTime" required placeholder="19.30–21.00" />
+          </label>
+          <label class="field">
+            <span>Durasi</span>
+            <input type="text" id="stopDuration" placeholder="1 jam 30 mnt" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Batas Waktu (opsional)</span>
+          <input type="text" id="stopDeadline" placeholder="Wajib berangkat 16.30" />
+        </label>
+
+        <div class="field">
+          <span>Label</span>
+          <div class="check-row">
+            <label class="check-chip"><input type="checkbox" id="stopLblPriority" value="priority" /> Prioritas</label>
+            <label class="check-chip"><input type="checkbox" id="stopLblViral" value="viral" /> Viral</label>
+            <label class="check-chip"><input type="checkbox" id="stopLblCheck" value="check" /> Cek Lagi</label>
+          </div>
+        </div>
+
+        <div class="field-2col">
+          <label class="field">
+            <span>Latitude *</span>
+            <input type="number" step="any" id="stopLat" required placeholder="3.1640" />
+          </label>
+          <label class="field">
+            <span>Longitude *</span>
+            <input type="number" step="any" id="stopLng" required placeholder="101.7030" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Deskripsi Singkat</span>
+          <textarea id="stopDescription" rows="2" placeholder="Penjelasan kegiatan atau tempat..."></textarea>
+        </label>
+
+        <label class="field">
+          <span>Info & Catatan</span>
+          <textarea id="stopNotes" rows="2" placeholder="Tips jam buka, tiket, akses..."></textarea>
+        </label>
+
+        <label class="field">
+          <span>Catatan Pribadi</span>
+          <textarea id="stopUserNote" rows="2" placeholder="Kode tiket, pintu masuk, nomor kamar..."></textarea>
+        </label>
+
+        <label class="field">
+          <span>Rekomendasi Makan Sekitar</span>
+          <input type="text" id="stopFoodTip" placeholder="mis: Nasi lemak & teh tarik dekat pintu masuk" />
+        </label>
+
+        <details class="form-subdetails">
+          <summary>Transportasi ke Titik Berikutnya (opsional)</summary>
+          <div class="clean-form" style="margin-top:8px">
+            <div class="field-2col">
+              <label class="field">
+                <span>Moda Transport</span>
+                <input type="text" id="stopTrMode" placeholder="Grab / LRT / Jalan Kaki" />
+              </label>
+              <label class="field">
+                <span>Tipe Rute Peta</span>
+                <select id="stopTrType">
+                  <option value="drive">Mobil / Grab</option>
+                  <option value="walk">Jalan Kaki</option>
+                  <option value="train">Kereta / LRT / MRT</option>
+                  <option value="bus">Bus</option>
+                  <option value="ferry">Ferry</option>
+                  <option value="cablecar">Cable Car</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-2col">
+              <label class="field">
+                <span>Durasi Perjalanan</span>
+                <input type="text" id="stopTrDuration" placeholder="±15 menit" />
+              </label>
+              <label class="field">
+                <span>Estimasi Ongkos</span>
+                <input type="text" id="stopTrCost" placeholder="±RM12–18" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Detail Transportasi</span>
+              <input type="text" id="stopTrDetail" placeholder="mis: Turun di stasiun Pasar Seni" />
+            </label>
+          </div>
+        </details>
+
+        <div class="sheet-actions-between">
+          <button type="button" class="btn btn-danger-ghost btn-sm hidden" id="btnDeleteStopInModal">Hapus</button>
+          <div class="sheet-actions" style="margin-top:0">
+            <button type="button" class="btn btn-ghost" data-close-modal="stopModal">Batal</button>
+            <button type="submit" class="btn btn-primary" id="stopSubmitBtn">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hotel Add/Edit Modal -->
+  <div class="modal hidden" id="hotelModal" role="dialog" aria-modal="true" aria-label="Kelola Hotel">
+    <div class="modal-backdrop" data-close-modal="hotelModal"></div>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3 id="hotelModalTitle">Tambah Hotel</h3>
+        <button type="button" class="icon-circle sm" data-close-modal="hotelModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="hotelForm" class="clean-form">
+        <input type="hidden" id="hotelEditId" />
+        <div class="field">
+          <span>Cari Lokasi Hotel (opsional)</span>
+          <div class="input-action-row">
+            <input type="text" id="hotelGeoQuery" placeholder="Ketik nama hotel & kota" />
+            <button type="button" class="btn btn-soft btn-sm" id="btnHotelGeoSearch">Cari</button>
+          </div>
+          <div id="hotelGeoResults" class="geo-list hidden"></div>
+        </div>
+        <label class="field">
+          <span>Nama Hotel *</span>
+          <input type="text" id="hotelName" required placeholder="mis: Grand Medini, Iskandar Puteri" />
+        </label>
+        <div class="field-2col">
+          <label class="field">
+            <span>Tanggal Menginap</span>
+            <input type="text" id="hotelDates" placeholder="31 Des 2026 – 1 Jan 2027" />
+          </label>
+          <label class="field">
+            <span>Jumlah Malam</span>
+            <input type="text" id="hotelNights" placeholder="1 malam" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Alamat Lengkap</span>
+          <input type="text" id="hotelAddress" placeholder="Alamat hotel" />
+        </label>
+        <div class="field-2col">
+          <label class="field">
+            <span>Latitude</span>
+            <input type="number" step="any" id="hotelLat" placeholder="1.4259" />
+          </label>
+          <label class="field">
+            <span>Longitude</span>
+            <input type="number" step="any" id="hotelLng" placeholder="103.6390" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Info Harga / Tarif</span>
+          <input type="text" id="hotelPriceNote" placeholder="mis: ±Rp600.000/malam" />
+        </label>
+        <label class="field">
+          <span>Catatan Hotel</span>
+          <textarea id="hotelNotes" rows="3" placeholder="Jam check-in, titip koper, jarak ke stasiun..."></textarea>
+        </label>
+        <label class="field">
+          <span>Kode Booking / Nomor Kamar</span>
+          <input type="text" id="hotelBookingCode" placeholder="Opsional" />
+        </label>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="hotelModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Hotel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Add/Edit Modal -->
+  <div class="modal hidden" id="bookingModal" role="dialog" aria-modal="true" aria-label="Kelola Tiket & Persiapan">
+    <div class="modal-backdrop" data-close-modal="bookingModal"></div>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3 id="bookingModalTitle">Tambah Tiket / Persiapan</h3>
+        <button type="button" class="icon-circle sm" data-close-modal="bookingModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="bookingForm" class="clean-form">
+        <input type="hidden" id="bookingEditId" />
+        <label class="field">
+          <span>Nama Tiket / Persiapan *</span>
+          <input type="text" id="bookingTitle" required placeholder="mis: Tiket Kereta ETS KL → Ipoh" />
+        </label>
+        <div class="field-2col">
+          <label class="field">
+            <span>Waktu / Jadwal</span>
+            <input type="text" id="bookingWhen" placeholder="2 Jan 2027 • 07.20 MYT" />
+          </label>
+          <label class="field">
+            <span>Prioritas</span>
+            <select id="bookingPriority">
+              <option value="WAJIB">WAJIB</option>
+              <option value="PRIORITAS">PRIORITAS</option>
+              <option value="DISARANKAN">DISARANKAN</option>
+              <option value="OPSIONAL">OPSIONAL</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Estimasi Biaya</span>
+          <input type="text" id="bookingEstimate" placeholder="mis: ±RM45/orang" />
+        </label>
+        <label class="field">
+          <span>Detail & Catatan</span>
+          <textarea id="bookingDetail" rows="3" placeholder="Info pemesanan, syarat, atau tautan aplikasi..."></textarea>
+        </label>
+        <label class="field">
+          <span>Kode E-Tiket / Referensi</span>
+          <input type="text" id="bookingRefInput" placeholder="Opsional" />
+        </label>
+        <label class="check-chip" style="width:fit-content">
+          <input type="checkbox" id="bookingCheckAgain" /> Tandai "Cek lagi"
+        </label>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="bookingModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Warning Add/Edit Modal -->
+  <div class="modal hidden" id="warningModal" role="dialog" aria-modal="true" aria-label="Kelola Peringatan">
+    <div class="modal-backdrop" data-close-modal="warningModal"></div>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3 id="warningModalTitle">Tambah Peringatan</h3>
+        <button type="button" class="icon-circle sm" data-close-modal="warningModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="warningForm" class="clean-form">
+        <input type="hidden" id="warningEditId" />
+        <input type="hidden" id="warningIcon" value="" />
+        <label class="field">
+          <span>Tingkat Peringatan</span>
+          <select id="warningSeverity">
+            <option value="danger">Kritis / Tutup</option>
+            <option value="warning">Peringatan</option>
+            <option value="priority">Prioritas</option>
+            <option value="info">Informasi</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Judul Peringatan *</span>
+          <input type="text" id="warningTitle" required placeholder="mis: Johor Zoo tutup hari Selasa" />
+        </label>
+        <label class="field">
+          <span>Isi Keterangan</span>
+          <textarea id="warningBody" rows="3" placeholder="Jelaskan detail peringatan atau solusi..."></textarea>
+        </label>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="warningModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Backup Place Add/Edit Modal -->
+  <div class="modal hidden" id="backupModal" role="dialog" aria-modal="true" aria-label="Kelola Tempat Cadangan">
+    <div class="modal-backdrop" data-close-modal="backupModal"></div>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3 id="backupModalTitle">Tambah Tempat Cadangan</h3>
+        <button type="button" class="icon-circle sm" data-close-modal="backupModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="backupForm" class="clean-form">
+        <input type="hidden" id="backupEditId" />
+        <label class="field">
+          <span>Nama Tempat *</span>
+          <input type="text" id="backupName" required placeholder="mis: Suria KLCC / Putrajaya" />
+        </label>
+        <label class="field">
+          <span>Area / Kota</span>
+          <input type="text" id="backupArea" placeholder="Kuala Lumpur" />
+        </label>
+        <label class="field">
+          <span>Catatan</span>
+          <textarea id="backupNote" rows="2" placeholder="Kenapa cocok sebagai cadangan..."></textarea>
+        </label>
+        <label class="field">
+          <span>Kata Kunci Google Maps (opsional)</span>
+          <input type="text" id="backupQuery" placeholder="Otomatis dari Nama + Area jika kosong" />
+        </label>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="backupModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Expense Add/Edit Modal -->
+  <div class="modal hidden" id="expenseModal" role="dialog" aria-modal="true" aria-label="Kelola Catatan Biaya">
+    <div class="modal-backdrop" data-close-modal="expenseModal"></div>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3 id="expenseModalTitle">Tambah Biaya</h3>
+        <button type="button" class="icon-circle sm" data-close-modal="expenseModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="expenseForm" class="clean-form">
+        <input type="hidden" id="expEditId" />
+        <div class="field-2col">
+          <label class="field">
+            <span>Hari</span>
+            <select id="expDay"></select>
+          </label>
+          <label class="field">
+            <span>Kategori</span>
+            <select id="expCategory">
+              <option value="Transport">Transport</option>
+              <option value="Makan">Makan</option>
+              <option value="Tiket wisata">Tiket wisata</option>
+              <option value="Hotel">Hotel</option>
+              <option value="Lain-lain">Lain-lain</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Nama Item *</span>
+          <input type="text" id="expItem" required placeholder="mis: ETS KL → Ipoh / Makan siang" />
+        </label>
+        <div class="field-2col">
+          <label class="field">
+            <span>Harga Satuan *</span>
+            <input type="number" id="expPrice" min="0" step="any" required placeholder="45 atau 150000" />
+          </label>
+          <label class="field">
+            <span>Mata Uang</span>
+            <select id="expCurrency">
+              <option value="MYR">MYR (RM)</option>
+              <option value="IDR">IDR (Rp)</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-2col">
+          <label class="field">
+            <span>Jumlah</span>
+            <input type="number" id="expFreq" min="0.1" step="any" value="1" />
+          </label>
+          <label class="field">
+            <span>Satuan</span>
+            <input type="text" id="expUnit" value="orang" placeholder="tiket / orang / kali" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Catatan</span>
+          <input type="text" id="expNotes" placeholder="Opsional" />
+        </label>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="expenseModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="expSubmitBtn">Simpan Biaya</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google Maps API Key Modal -->
+  <div class="modal hidden" id="gmapsKeyModal" role="dialog" aria-modal="true" aria-label="Pengaturan Google Maps API Key">
+    <div class="modal-backdrop" data-close-modal="gmapsKeyModal"></div>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h3>Google Maps API Key</h3>
+        <button type="button" class="icon-circle sm" data-close-modal="gmapsKeyModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="gmapsKeyForm" class="clean-form">
+        <p style="margin:0;font-size:0.84rem;color:var(--text-2);line-height:1.5">
+          Masukkan <strong>Google Maps API Key</strong> untuk menampilkan semua pin bernomor sekaligus dan rute jalan raya otomatis langsung di peta menggunakan <strong>Google Maps JavaScript API</strong> dan <strong>Directions API</strong>.
+        </p>
+        <ol style="margin:4px 0 6px;padding-left:18px;font-size:0.81rem;color:var(--text-3);line-height:1.55">
+          <li>Buka Google Cloud Console lalu buat/pilih project.</li>
+          <li>Aktifkan <strong>Maps JavaScript API</strong> dan <strong>Directions API</strong>.</li>
+          <li>Buat API Key di menu Credentials lalu tempel di bawah (atau isi <code>GOOGLE_MAPS_API_KEY</code> di file <code>.env</code>).</li>
+        </ol>
+        <label class="field">
+          <span>API Key Google Maps</span>
+          <input type="text" id="inputGmapsApiKey" placeholder="AIzaSy..." autocomplete="off" />
+        </label>
+        <div class="sheet-actions-between">
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="btnClearGmapsKey">Hapus Key</button>
+          <div class="sheet-actions" style="margin-top:0">
+            <button type="button" class="btn btn-ghost" data-close-modal="gmapsKeyModal">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan & Aktifkan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="fallback-data.js"></script>
+  <script src="google-map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

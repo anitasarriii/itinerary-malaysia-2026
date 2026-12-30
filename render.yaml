@@ -1,0 +1,22 @@
+# Render Blueprint — 1-Klik Deploy Full-Stack (Web Service + PostgreSQL Gratis)
+services:
+  - type: web
+    name: itinerary-malaysia-2026
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: itinerary-malaysia-db
+          property: connectionString
+
+databases:
+  - name: itinerary-malaysia-db
+    plan: free
+    databaseName: itinerary_malaysia
+    user: tripuser
