@@ -42,6 +42,14 @@ function flushSqliteToDisk() {
 
 function scheduleSqliteSave() {
   if (dbEngine !== "sqlite") return;
+  if (process.env.VERCEL) {
+    try {
+      flushSqliteToDisk();
+    } catch (err) {
+      console.error("[DB] Gagal menyimpan file SQLite:", err);
+    }
+    return;
+  }
   if (saveTimer) clearTimeout(saveTimer);
   // Simpan cepat dalam 50ms agar operasi beruntun tetap efisien namun aman
   saveTimer = setTimeout(() => {
@@ -78,10 +86,17 @@ async function initDB() {
 
   // Fallback: SQLite via sql.js (WASM)
   const initSqlJs = require("sql.js");
-  const SQL = await initSqlJs();
+  const sqlJsDir = path.dirname(require.resolve("sql.js"));
+  const SQL = await initSqlJs({
+    locateFile: (file) => path.join(sqlJsDir, file)
+  });
+
+  const defaultSqlitePath = process.env.VERCEL
+    ? "/tmp/itinerary.sqlite"
+    : "./data/itinerary.sqlite";
   sqliteFilePath = path.resolve(
     process.cwd(),
-    process.env.SQLITE_PATH || "./data/itinerary.sqlite"
+    process.env.SQLITE_PATH || defaultSqlitePath
   );
 
   if (fs.existsSync(sqliteFilePath)) {

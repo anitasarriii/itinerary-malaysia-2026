@@ -27,6 +27,14 @@ async function getSessionSecret() {
     cachedSecret = envSecret;
     return cachedSecret;
   }
+  if (process.env.VERCEL && !(process.env.DATABASE_URL || "").trim()) {
+    const creds = getCredentials();
+    cachedSecret = crypto
+      .createHash("sha256")
+      .update(`itinerary-malaysia-vercel:${creds.username}:${creds.password}:${process.env.VERCEL_PROJECT_ID || "default"}`)
+      .digest("hex");
+    return cachedSecret;
+  }
   const row = await db.get("SELECT value FROM settings WHERE key = $1", ["session_secret"]);
   if (row && row.value) {
     cachedSecret = row.value;
