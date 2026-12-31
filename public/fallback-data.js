@@ -66,7 +66,7 @@ window.TRIP_DATA = {
     {
       id: "bk-ferry-go",
       title: "Tiket Ferry Batam Centre → Stulang Laut (31 Des)",
-      when: "Berangkat 08.00 WIB (09.00 MYT)",
+      when: "Berangkat 13.30 WIB (14.30 MYT)",
       priority: "WAJIB",
       estimate: "Mulai ±RM60–77 / catatan Rp600.000 (cek lagi tarif resmi)",
       detail: "Bawa paspor aktif (>6 bulan). Alternatif pelabuhan: cek juga rute tujuan Puteri Harbour karena jauh lebih dekat ke Grand Medini dibanding Stulang Laut.",
@@ -227,7 +227,7 @@ window.TRIP_DATA = {
         }
       ],
       notes: [
-        "Semua jam adalah Waktu Malaysia (MYT = WIB + 1). Ferry 08.00 WIB berarti 09.00 MYT.",
+        "Semua jam adalah Waktu Malaysia (MYT = WIB + 1). Ferry berangkat 13.30 WIB berarti 14.30 MYT (tiba di pelabuhan Batam Centre maks 12.30 WIB).",
         "Drone show 500 unit Legoland dijadwalkan pukul 20.45 (bukan tengah malam) — bisa berubah, cek lagi di situs resmi.",
         "Alternatif ferry: tujuan Puteri Harbour jauh lebih dekat ke Grand Medini daripada Stulang Laut (cek jadwal).",
         "Pastikan MDAC sudah diisi sebelum berangkat dan paspor terbawa."
@@ -236,9 +236,9 @@ window.TRIP_DATA = {
         {
           id: "d1-s1",
           seq: 1,
-          time: "08.00–12.00",
-          duration: "4 jam (termasuk imigrasi)",
-          deadline: "Tiba pelabuhan maks 07.00 WIB • Berangkat 08.00 WIB",
+          time: "14.30–16.30",
+          duration: "±2 jam (berangkat 13.30 WIB)",
+          deadline: "Tiba pelabuhan maks 12.30 WIB • Berangkat 13.30 WIB (14.30 MYT)",
           title: "Ferry Batam Centre → Stulang Laut",
           placeName: "Batam Centre Ferry Terminal",
           area: "Batam, Indonesia",
@@ -247,11 +247,11 @@ window.TRIP_DATA = {
           labels: ["check"],
           category: "transport",
           icon: "⛴️",
-          description: "Keberangkatan internasional menuju Johor Bahru melalui Terminal Ferry Batam Centre. Perjalanan laut sekitar 1,5–3 jam termasuk proses imigrasi keluar Indonesia dan masuk Malaysia.",
+          description: "Keberangkatan internasional dari Terminal Ferry Batam Centre pukul 13.30 WIB (14.30 MYT) menuju Johor Bahru. Perjalanan laut sekitar 1,5–2 jam ditambah proses imigrasi.",
           notes: "Tarif mulai ±RM60–77 (catatan Excel Rp600.000 — cek lagi harga & jadwal operator). Wajib isi MDAC online sebelum berangkat & bawa paspor. Alternatif: cek rute tujuan Puteri Harbour yang lebih dekat ke Medini.",
           food: {
-            tip: "Sarapan dulu di area terminal Batam Centre sebelum boarding (banyak pilihan roti, kopi, nasi bungkus).",
-            searchQuery: "sarapan restoran dekat Batam Centre Ferry Terminal"
+            tip: "Makan siang dulu di area terminal Batam Centre sebelum boarding (banyak pilihan restoran, roti, kopi).",
+            searchQuery: "restoran halal dekat Batam Centre Ferry Terminal"
           },
           mapsQuery: "Batam Centre International Ferry Terminal",
           photoQuery: "Batam Centre Ferry Terminal",
@@ -260,17 +260,17 @@ window.TRIP_DATA = {
           transportToNext: {
             mode: "Ferry Internasional",
             type: "ferry",
-            duration: "±1,5–3 jam (termasuk imigrasi)",
+            duration: "±1,5–2 jam (ditambah imigrasi)",
             cost: "Mulai ±RM60–77 (cek lagi)",
-            detail: "Berangkat 08.00 WIB (09.00 MYT) menyeberangi Selat Singapura menuju Terminal Ferry Stulang Laut (Berjaya Waterfront)."
+            detail: "Berangkat 13.30 WIB (14.30 MYT) menyeberangi Selat Singapura menuju Terminal Ferry Stulang Laut (Berjaya Waterfront)."
           }
         },
         {
           id: "d1-s2",
           seq: 2,
-          time: "11.30–12.00",
+          time: "16.30–17.00",
           duration: "±30 menit",
-          deadline: "Selesai imigrasi ±12.00 MYT",
+          deadline: "Selesai imigrasi ±17.00 MYT",
           title: "Tiba di Stulang Laut & Imigrasi Malaysia",
           placeName: "Terminal Ferry Stulang Laut (Berjaya Waterfront)",
           area: "Johor Bahru, Johor",
@@ -300,10 +300,10 @@ window.TRIP_DATA = {
         {
           id: "d1-s3",
           seq: 3,
-          time: "12.00–13.00",
-          duration: "1 jam",
-          deadline: "Batas berangkat ke BookXcess: 13.00",
-          title: "Grand Medini — Titip Koper",
+          time: "17.30–18.15",
+          duration: "±45 menit",
+          deadline: "Batas keluar hotel: 18.15 MYT",
+          title: "Grand Medini — Check-in & Taruh Koper",
           placeName: "Grand Medini, Iskandar Puteri",
           area: "Medini, Iskandar Puteri",
           lat: 1.42592,
@@ -311,10 +311,10 @@ window.TRIP_DATA = {
           labels: [],
           category: "hotel",
           icon: "🏨",
-          description: "Tiba di hotel/apartemen menginap malam pertama (31 Des). Titip koper terlebih dahulu di lobi/host karena jam check-in umumnya pukul 15.00, lalu bersiap jalan santai.",
-          notes: "Konfirmasi prosedur penitipan koper & akses kunci dengan host/resepsionis Grand Medini sebelum tiba.",
+          description: "Tiba di hotel/apartemen menginap malam pertama (31 Des). Sudah melewati jam check-in (15.00), sehingga bisa langsung check-in kamar, taruh koper, dan bersiap untuk acara malam.",
+          notes: "Konfirmasi akses kunci / self check-in dengan host atau resepsionis Grand Medini sebelum tiba.",
           food: {
-            tip: "Makan siang cepat di dekat Medini atau langsung di Sunway Big Box (pemberhentian berikutnya, cuma 10 menit).",
+            tip: "Bisa makan sore/malam di Sunway Big Box atau langsung di Mall of Medini depan Legoland.",
             searchQuery: "halal restaurant near Grand Medini Iskandar Puteri"
           },
           mapsQuery: "Grand Medini Iskandar Puteri Johor",
@@ -332,9 +332,9 @@ window.TRIP_DATA = {
         {
           id: "d1-s4",
           seq: 4,
-          time: "13.00–17.00",
-          duration: "4 jam",
-          deadline: "Batas berangkat ke Legoland: 17.00",
+          time: "18.30–19.30",
+          duration: "±1 jam (fleksibel)",
+          deadline: "Batas berangkat ke Legoland: 19.30 MYT",
           title: "BookXcess Johor (Sunway Big Box)",
           placeName: "BookXcess Sunway Big Box",
           area: "Iskandar Puteri, Johor",
@@ -343,10 +343,10 @@ window.TRIP_DATA = {
           labels: [],
           category: "attraction",
           icon: "📚",
-          description: "Toko buku raksasa paling estetik di Johor dengan rak buku menjulang tinggi setinggi 7,5 meter, sudut baca nyaman, dan banyak spot foto keren. Bisa sekalian istirahat sejuk sebelum acara malam.",
-          notes: "Masuk gratis (biaya hanya jika belanja buku/kafe). Bila ingin istirahat/mandi sebentar & check-in kamar dulu di Grand Medini, atur keluar dari BookXcess pukul 16.00.",
+          description: "Toko buku raksasa paling estetik di Johor dengan rak buku menjulang tinggi setinggi 7,5 meter, sudut baca nyaman, dan banyak spot foto keren.",
+          notes: "Masuk gratis. Karena berangkat dari Batam 13.30 WIB, waktu di sini sekitar 1 jam — jika antrean imigrasi/Grab padat, slot ini bisa disingkat atau langsung menuju Legoland / Mall of Medini agar santai sebelum Drone Show 20.45.",
           food: {
-            tip: "Banyak pilihan makan siang & ngopi halal di dalam Sunway Big Box Retail Park (restoran lokal, kopi, dan bakery).",
+            tip: "Banyak pilihan makan malam & ngopi halal di dalam Sunway Big Box Retail Park (restoran lokal, kopi, dan bakery).",
             searchQuery: "halal restaurant cafe Sunway Big Box Iskandar Puteri"
           },
           mapsQuery: "BookXcess Sunway Big Box Iskandar Puteri",
@@ -358,14 +358,14 @@ window.TRIP_DATA = {
             type: "drive",
             duration: "±10–15 menit",
             cost: "Cek tarif Grab",
-            detail: "Menuju Legoland Malaysia Resort (bisa mampir hotel sebentar bila perlu ambil jaket/powerbank)."
+            detail: "Menuju Legoland Malaysia Resort (sebelum pukul 20.00 agar dapat posisi nyaman untuk Drone Show)."
           }
         },
         {
           id: "d1-s5",
           seq: 5,
-          time: "17.30–00.30",
-          duration: "7 jam",
+          time: "19.45–00.30",
+          duration: "±4 jam 45 menit",
           deadline: "Wajib di area panggung sebelum 20.30 • Drone Show 20.45",
           title: "Legoland: Fireworks & 500 Drone Tahun Baru",
           placeName: "Legoland Malaysia Resort",
